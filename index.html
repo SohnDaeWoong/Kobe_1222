@@ -46,6 +46,7 @@
   .tabs button[data-t="d3"][aria-selected="true"]{background:var(--d3)}
   .tabs button[data-t="cv"][aria-selected="true"]{background:var(--cv)}
   .tabs button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
+  @media (max-width:520px){.tabs button{min-width:0;flex:1 1 0;padding:8px 7px;font-size:13px}.tabs button small{font-size:10px}}
 
   /* Day sections */
   section.day{margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,60,.06)}
@@ -160,7 +161,7 @@
     <button role="tab" data-t="d1" aria-selected="false">DAY 1</button>
     <button role="tab" data-t="d2" aria-selected="false">DAY 2</button>
     <button role="tab" data-t="d3" aria-selected="false">DAY 3</button>
-    <button role="tab" data-t="cv" aria-selected="false">편의점<small>추천 리스트</small></button>
+    <button role="tab" data-t="cv" aria-selected="false">편의점<small>추천</small></button>
   </div>
 </nav>
 
