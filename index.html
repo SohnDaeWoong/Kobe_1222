@@ -16,6 +16,7 @@
     --d1:#3b82f6; --d1s:#e8f1ff;
     --d2:#ec4899; --d2s:#fdeef6;
     --d3:#22a06b; --d3s:#e7f7ef;
+    --cv:#ea580c; --cvs:#fff2e8;
     --accent:#2b5aa8;
   }
   *{box-sizing:border-box}
@@ -43,6 +44,7 @@
   .tabs button[data-t="d1"][aria-selected="true"]{background:var(--d1)}
   .tabs button[data-t="d2"][aria-selected="true"]{background:var(--d2)}
   .tabs button[data-t="d3"][aria-selected="true"]{background:var(--d3)}
+  .tabs button[data-t="cv"][aria-selected="true"]{background:var(--cv)}
   .tabs button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
 
   /* Day sections */
@@ -103,6 +105,25 @@
   .route-ext{font-size:13px;color:var(--accent);text-decoration:none;margin-left:8px}
   .route-map{margin-top:10px}
   .route-map iframe{display:block;width:100%;height:320px;border:0;border-radius:12px;background:#eef2f8}
+  /* 편의점 추천 */
+  section.cv-sec{margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,60,.06)}
+  .cv-sec .day-head{background:var(--cvs)}
+  .cv-sec .badge{background:var(--cv)}
+  .cv-body{padding:2px 18px 4px}
+  .cv-group{padding:14px 0;border-bottom:1px dashed var(--line)}
+  .cv-group:last-child{border-bottom:0}
+  .cv-group h3{margin:0 0 3px;font-size:16px}
+  .cv-group .cv-sub{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  ul.cv-list{list-style:none;margin:0;padding:0}
+  ul.cv-list li{padding:8px 0;border-bottom:1px dotted var(--line);font-size:15px;line-height:1.45}
+  ul.cv-list li:last-child{border-bottom:0;padding-bottom:2px}
+  ul.cv-list li b{font-weight:700;word-break:keep-all}
+  .cv-jp{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px;margin-left:5px;vertical-align:1px;white-space:nowrap}
+  ul.cv-list li small{display:block;color:var(--muted);font-size:13px;margin-top:2px;word-break:keep-all}
+  .cv-foot{margin:0 18px 18px;background:var(--cvs);border-radius:14px;padding:12px 14px;font-size:14px}
+  .cv-foot p{margin:0;padding:2px 0 2px 12px;position:relative}
+  .cv-foot p::before{content:"·";position:absolute;left:2px;font-weight:700}
+
   /* Extra cards */
   .cards{display:grid;gap:14px;margin-top:20px}
   .card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 1px 4px rgba(20,30,60,.06)}
@@ -139,6 +160,7 @@
     <button role="tab" data-t="d1" aria-selected="false">DAY 1</button>
     <button role="tab" data-t="d2" aria-selected="false">DAY 2</button>
     <button role="tab" data-t="d3" aria-selected="false">DAY 3</button>
+    <button role="tab" data-t="cv" aria-selected="false">편의점<small>추천 리스트</small></button>
   </div>
 </nav>
 
@@ -254,6 +276,59 @@
     </div>
   </section>
 
+  <!-- 편의점 추천 -->
+  <section class="cv-sec" id="cv" hidden>
+    <div class="day-head">
+      <span class="badge">편의점</span>
+      <div>
+        <h2>일본 편의점 음료·간식 추천</h2>
+        <p>세븐일레븐 · 로손 · 패밀리마트 · 어디서나 파는 것</p>
+      </div>
+    </div>
+    <div class="cv-body">
+      <div class="cv-group">
+        <h3>🥤 공통 · 에너지·비타민 음료</h3>
+        <p class="cv-sub">어느 편의점에나 있는 작은 병·캔 · &#39;얼박사&#39; 같은 자리</p>
+        <ul class="cv-list">
+          <li><b>오로나민C</b><span class="cv-jp">オロナミンC</span><small>120ml 유리병 탄산 비타민C 음료 · 새콤달콤 · 한 번에 다 마시는 작은 크기</small></li>
+          <li><b>데카비타C</b><span class="cv-jp">デカビタC</span><small>레몬맛 탄산 비타민 음료 · 캔 · 편의점 음료 칸의 단골</small></li>
+          <li><b>킬레이토 레몬</b><span class="cv-jp">キレートレモン</span><small>구연산 1000mg 레몬 음료 · 상큼해서 이동 중에 마시기 좋음</small></li>
+          <li><b>초콜라BB 스파클링</b><span class="cv-jp">チョコラBBスパークリング</span><small>비타민B 탄산 음료 · 덜 달고 깔끔한 맛</small></li>
+        </ul>
+      </div>
+      <div class="cv-group">
+        <h3>🏪 세븐일레븐</h3>
+        <p class="cv-sub">DAY 3 아침 후보로 적어 둔 고베 아이오이1초메점에서도</p>
+        <ul class="cv-list">
+          <li><b>세븐카페 스무디</b><span class="cv-jp">セブンカフェ スムージー</span><small>냉동 과일 컵을 계산한 뒤 매장 기계에 넣고 약 70초 — 즉석 스무디 · 바코드는 뚜껑 필름에 있으니 버리지 않기 · 전용 기계가 있는 매장만 판매</small></li>
+          <li><b>타마고산도</b><span class="cv-jp">たまごサンド</span><small>계란 샌드위치 · 부드러운 식빵에 계란 필링이 두툼 · 아침이나 간식으로</small></li>
+          <li><b>저지 우유 푸딩</b><span class="cv-jp">ジャージー牛乳プリン</span><small>진한 우유 푸딩 · 냉장 디저트 코너 · 작은 컵이라 먹기 편함</small></li>
+        </ul>
+      </div>
+      <div class="cv-group">
+        <h3>💙 로손 (LAWSON)</h3>
+        <p class="cv-sub">디저트가 강한 편의점 · 냉장 케이크 코너를 먼저 보기</p>
+        <ul class="cv-list">
+          <li><b>우치카페 모찌롤</b><span class="cv-jp">ウチカフェ もち食感ロール</span><small>쫀득한 생지에 생크림을 만 롤케이크 6개 들이 · 냉장 코너</small></li>
+          <li><b>프리미엄 롤케이크</b><span class="cv-jp">プレミアムロールケーキ</span><small>로손 대표 조각 롤케이크 · 생크림 100% 크림 · 커피와 함께</small></li>
+          <li><b>카라아게군</b><span class="cv-jp">からあげクン</span><small>계산대 옆 온장 진열대의 순살 치킨 · 5개 들이 · 오리지널·레드 등</small></li>
+        </ul>
+      </div>
+      <div class="cv-group">
+        <h3>💚 패밀리마트</h3>
+        <p class="cv-sub">핫스낵과 냉동 음료가 시그니처</p>
+        <ul class="cv-list">
+          <li><b>파미치키</b><span class="cv-jp">ファミチキ</span><small>순살 치킨 · 매장에서 튀겨 온장 진열대에 · 계산대에서 주문</small></li>
+          <li><b>프라페</b><span class="cv-jp">フラッペ</span><small>냉동 컵을 사서 매장 기계에 넣고 우유를 부어 먹는 시그니처 음료 · 여름·겨울 한정 맛이 자주 바뀜</small></li>
+        </ul>
+      </div>
+    </div>
+    <div class="cv-foot">
+      <p>스무디·프라페는 전용 기계가 있는 매장만 판매해요. 없으면 같은 계열의 다른 맛으로 골라도 충분해요.</p>
+      <p>가격과 진열은 매장·계절마다 달라지고, 계절 한정 맛은 금방 바뀌어요.</p>
+    </div>
+  </section>
+
   <div class="cards" id="extra">
     <div class="card">
       <h3>☕ 아침식사 계획</h3>
@@ -291,11 +366,13 @@
   var tabs = document.querySelectorAll('.tabs button');
   var days = document.querySelectorAll('section.day');
   var extra = document.getElementById('extra');
+  var cvSec = document.getElementById('cv');
 
   function show(t, push){
     tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); });
     days.forEach(function(s){ s.hidden = !(t === 'all' || s.id === t); });
     extra.hidden = t !== 'all';
+    if (cvSec) cvSec.hidden = t !== 'cv';
     if (push) { try { history.replaceState(null, '', t === 'all' ? location.pathname : '#' + t); } catch(e){} window.scrollTo({top:0, behavior:'smooth'}); }
   }
   tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t, true); }); });
@@ -324,7 +401,7 @@
   var n = markNow();
   var hash = location.hash.replace('#','');
   var todayTab = { '2026-12-22':'d1', '2026-12-23':'d2', '2026-12-24':'d3' }[n.date];
-  show(['all','d1','d2','d3'].indexOf(hash) >= 0 ? hash : (todayTab || 'all'), false);
+  show(['all','d1','d2','d3','cv'].indexOf(hash) >= 0 ? hash : (todayTab || 'all'), false);
   setInterval(markNow, 60000);
 
   // 지도 버튼: 일정 바로 아래에 지도 펼치기/접기
