@@ -335,13 +335,25 @@
       document.querySelectorAll('li.mapbox').forEach(function(m){ m.remove(); });
       document.querySelectorAll('a.map.open').forEach(function(o){ o.classList.remove('open'); o.textContent = o.dataset.label + ' ▾'; });
       if (wasOpen) return;
-      var q = new URL(a.href).searchParams.get('query') || '';
+      var params = new URL(a.href).searchParams;
+      var q = params.get('query') || '';
+      var cid = params.get('cid') || '';
       var box = document.createElement('li');
       box.className = 'mapbox';
       box.innerHTML = '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
                       '<a class="ext" target="_blank" rel="noopener">구글 지도 앱에서 열기 ↗</a>';
-      box.querySelector('iframe').src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&hl=ko&z=16&output=embed';
-      box.querySelector('iframe').title = q + ' 지도';
+      var frame = box.querySelector('iframe');
+      if (q) {
+        frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(q) + '&hl=ko&z=16&output=embed';
+        frame.title = q + ' 지도';
+      } else if (cid) {
+        // 구글 지도 링크가 ?cid= 형식이면 장소 ID로 바로 임베드
+        frame.src = 'https://maps.google.com/maps?cid=' + encodeURIComponent(cid) + '&hl=ko&output=embed';
+        frame.title = a.dataset.label + ' 지도';
+      } else {
+        frame.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(a.dataset.label) + '&hl=ko&z=16&output=embed';
+        frame.title = a.dataset.label + ' 지도';
+      }
       box.querySelector('.ext').href = a.href;
       li.after(box);
       a.classList.add('open'); a.textContent = a.dataset.label + ' ▴';
