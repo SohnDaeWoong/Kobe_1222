@@ -49,7 +49,7 @@
   section.day{margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,60,.06)}
   .day-head{padding:16px 18px;display:flex;align-items:center;gap:12px}
   .badge{color:#fff;font-weight:800;border-radius:10px;padding:6px 10px;font-size:15px;white-space:nowrap}
-  .day-head h2{margin:0;font-size:18px}
+  .day-head h2{margin:0;font-size:18px;line-height:1.35;word-break:keep-all}
   .day-head p{margin:2px 0 0;font-size:14px;color:var(--muted)}
   .d1 .day-head{background:var(--d1s)} .d1 .badge{background:var(--d1)}
   .d2 .day-head{background:var(--d2s)} .d2 .badge{background:var(--d2)}
@@ -136,9 +136,9 @@
 <nav class="tabs" aria-label="날짜 선택">
   <div class="row" role="tablist">
     <button role="tab" data-t="all" aria-selected="true">전체<small>한눈에 보기</small></button>
-    <button role="tab" data-t="d1" aria-selected="false">DAY 1<small>12/22 (화)</small></button>
-    <button role="tab" data-t="d2" aria-selected="false">DAY 2<small>12/23 (수)</small></button>
-    <button role="tab" data-t="d3" aria-selected="false">DAY 3<small>12/24 (목)</small></button>
+    <button role="tab" data-t="d1" aria-selected="false">DAY 1</button>
+    <button role="tab" data-t="d2" aria-selected="false">DAY 2</button>
+    <button role="tab" data-t="d3" aria-selected="false">DAY 3</button>
   </div>
 </nav>
 
@@ -148,7 +148,7 @@
   <section class="day d1" id="d1" data-date="2026-12-22">
     <div class="day-head">
       <span class="badge">DAY 1</span>
-      <div><h2>12월 22일 (화)</h2><p>고베 도착 · 호빵맨 박물관 · 하버랜드 쇼핑</p></div>
+      <div><h2>고베 도착 · 호빵맨 박물관 · 하버랜드 쇼핑</h2></div>
     </div>
     <ol class="tl">
       <li data-s="08:25" data-e="10:10"><span class="time">08:25 – 10:10</span><span class="what"><strong>인천 출발 → 고베공항 도착</strong> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%EC%9D%B8%EC%B2%9C%EA%B5%AD%EC%A0%9C%EA%B3%B5%ED%95%AD+%EC%A0%9C2%EC%97%AC%EA%B0%9D%ED%84%B0%EB%AF%B8%EB%84%90">지도</a><button type="button" class="baby">🍼 참고: 인천공항 T2 3층 출국장 (일반지역 · 면세지역) <b>▾</b></button><span class="baby-info" hidden><span class="bi-li">출국 심사 전 3층 일반지역: 동편 · 서편</span><span class="bi-li">출국 심사 후 3층 면세지역: 221·231·243·257·268·278번 게이트 부근</span><span class="bi-li">탑승 게이트에서 가까운 곳을 이용하면 편해요</span><span class="bi-li">설비: 수유실, 기저귀 교환대, 세면대, 젖병소독기, 정수기, 체중계</span><span class="bi-li">출처: 인천국제공항 공식 사이트 (대한항공은 제2여객터미널 이용)</span></span></span><span class="ic">✈️</span></li>
@@ -179,7 +179,7 @@
   <section class="day d2" id="d2" data-date="2026-12-23">
     <div class="day-head">
       <span class="badge">DAY 2</span>
-      <div><h2>12월 23일 (수)</h2><p>여유로운 산노미야 쇼핑 데이</p></div>
+      <div><h2>여유로운 산노미야 쇼핑 데이</h2></div>
     </div>
     <ol class="tl">
       <li data-s="08:30" data-e="09:00"><span class="time">08:30 – 09:00</span><span class="what"><strong>기상 및 준비</strong><small>여유 있게</small></span><span class="ic">⏰</span></li>
@@ -216,7 +216,7 @@
   <section class="day d3" id="d3" data-date="2026-12-24">
     <div class="day-head">
       <span class="badge">DAY 3</span>
-      <div><h2>12월 24일 (목)</h2><p>마지막 쇼핑 후, 귀국!</p></div>
+      <div><h2>마지막 쇼핑 후, 귀국!</h2></div>
     </div>
     <ol class="tl">
       <li data-s="08:00" data-e="09:00"><span class="time">08:00 – 09:00</span><span class="what"><strong>편의점 아침식사</strong><small>삼각김밥, 샌드위치 등 · 모두 24시간</small><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%9D%B1%E5%B7%9D%E5%B4%8E%E7%94%BA1-3-3+%E3%83%95%E3%82%A1%E3%83%9F%E3%83%AA%E3%83%BC%E3%83%9E%E3%83%BC%E3%83%88+%E3%83%8F%E3%83%BC%E3%83%90%E3%83%BC%E3%83%A9%E3%83%B3%E3%83%89%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E5%BA%97">패밀리마트 하버랜드센터점</a> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3+%E6%9D%B1%E5%B7%9D%E5%B4%8E%E7%94%BA%E5%BA%97+%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA">로손 히가시카와사키초점</a> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%82%BB%E3%83%96%E3%83%B3%E3%82%A4%E3%83%AC%E3%83%96%E3%83%B3+%E7%A5%9E%E6%88%B8%E7%9B%B8%E7%94%9F1%E4%B8%81%E7%9B%AE+%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E7%9B%B8%E7%94%9F%E7%94%BA">세븐일레븐 고베 아이오이1초메점</a><small>패밀리마트는 코메다 하버랜드점 옆, 매장 안 먹는 공간 있음</small></span><span class="ic">🍙</span></li>
