@@ -848,9 +848,11 @@
     try { prepayVer = Number(localStorage.getItem(PRE_VER_KEY)) || 0; } catch(e){}
     if (prepayStored && prepayVer < PRE_VER) {
       var hasEsim = prepay.some(function(x){
-        return x.id === 'p6' || (x.name.indexOf('eSIM') >= 0 && x.note !== '결제 금액 확인 중');
+        return x.id === 'p6' || x.name.indexOf('eSIM') >= 0;
       });
-      if (!hasEsim) {
+      var legacyIds = ['p1', 'p2', 'p3', 'p4', 'p5'];
+      var looksLegacy = prepay.some(function(x){ return legacyIds.indexOf(x.id) >= 0; });
+      if (!hasEsim && looksLegacy) {
         var p6 = DEFAULT_PRE[DEFAULT_PRE.length - 1];
         prepay.push({ id: p6.id, name: p6.name, note: p6.note, amount: p6.amount });
         save(PRE_KEY, prepay);
