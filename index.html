@@ -18,6 +18,7 @@
     --d3:#22a06b; --d3s:#e7f7ef;
     --cv:#ea580c; --cvs:#fff2e8;
     --pk:#7c3aed; --pks:#f3efff;
+    --cost:#0f766e; --costs:#e6f7f5;
     --accent:#2b5aa8;
   }
   *{box-sizing:border-box}
@@ -47,8 +48,9 @@
   .tabs button[data-t="d3"][aria-selected="true"]{background:var(--d3)}
   .tabs button[data-t="cv"][aria-selected="true"]{background:var(--cv)}
   .tabs button[data-t="pk"][aria-selected="true"]{background:var(--pk)}
+  .tabs button[data-t="cost"][aria-selected="true"]{background:var(--cost)}
   .tabs button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
-  @media (max-width:520px){.tabs .row{gap:4px;padding:10px 10px}.tabs button{min-width:0;flex:1 1 0;padding:8px 4px;font-size:12px}.tabs button small{font-size:9.5px}}
+  @media (max-width:520px){.tabs .row{gap:3px;padding:10px 8px}.tabs button{min-width:0;flex:1 1 0;padding:8px 1px;font-size:11px;letter-spacing:-.2px}.tabs button small{font-size:8.5px;letter-spacing:-.2px}}
 
   /* Day sections */
   section.day{margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,60,.06)}
@@ -165,6 +167,60 @@
   ul.pk-list input{width:20px;height:20px;margin-top:1px;accent-color:var(--pk);flex:none;cursor:pointer}
   ul.pk-list input:checked + span{text-decoration:line-through;color:var(--muted)}
 
+  /* 여행경비 가계부 */
+  section.cost-sec{margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,60,.06)}
+  .cost-sec .day-head{background:var(--costs)}
+  .cost-sec .badge{background:var(--cost)}
+  .cost-body{padding:2px 18px 14px}
+  .cost-sum{margin:14px 0 4px;background:var(--costs);border:1px dashed #9fd8d0;border-radius:14px;padding:14px}
+  .cost-lbl{display:block;font-size:13px;font-weight:700;color:var(--cost)}
+  .cost-bigrow{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+  .cost-big{font-size:28px;font-weight:800;letter-spacing:-.5px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .cost-yp{font-size:15px;font-weight:700;color:var(--cost);font-variant-numeric:tabular-nums}
+  .cost-sum small{display:block;margin-top:6px;color:var(--muted);font-size:12px;line-height:1.45}
+  .cost-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .cost-tile{background:#fff;border-radius:12px;padding:9px 10px;min-width:0}
+  .cost-tile span{display:block;font-size:11.5px;color:var(--muted);font-weight:600}
+  .cost-tile strong{display:block;font-size:15px;font-variant-numeric:tabular-nums;margin-top:2px;word-break:break-all}
+  .cost-tile.cost-total{background:var(--cost);color:#fff}
+  .cost-tile.cost-total span{color:rgba(255,255,255,.82)}
+  @media (max-width:420px){.cost-tile strong{font-size:13px}.cost-big{font-size:24px}.cost-yp{font-size:13.5px}}
+  .cost-group{padding:14px 0 2px;border-top:1px dashed var(--line);margin-top:14px}
+  .cost-group h3{margin:0 0 2px;font-size:16px;display:flex;align-items:baseline;gap:6px}
+  .cost-group h3 .cost-c{font-size:12px;font-weight:600;color:var(--muted)}
+  .cost-sub{margin:0 0 4px;font-size:13px;color:var(--muted)}
+  ul.cost-list{list-style:none;margin:6px 0 0;padding:0}
+  ul.cost-list li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dotted var(--line);font-size:15px}
+  ul.cost-list li:last-child{border-bottom:0}
+  ul.cost-list li.cost-empty{display:block;padding:14px 10px;color:var(--muted);font-size:13.5px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+  .cost-nm{flex:1;min-width:0;line-height:1.35}
+  .cost-nm b{font-weight:700;word-break:break-all}
+  .cost-nm small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+  .cost-amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+  .cost-amt small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;text-align:right}
+  .cost-del{font:inherit;font-size:12px;border:1px solid #e3c4c4;background:#fff;color:#b33;border-radius:999px;padding:3px 9px;cursor:pointer;white-space:nowrap}
+  .cost-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px;margin-right:6px;vertical-align:1px;white-space:nowrap;background:var(--costs);color:var(--cost);border:1px solid #bfe6e1}
+  .cost-tag.wait{background:#fff3d6;color:#8a5a00;border-color:#f0d48a}
+  .cost-pending{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 10px;margin-top:8px;background:#fffbf0;border:1px dashed #f0d48a;border-radius:10px;font-size:14px}
+  .cost-pending .cost-nm{flex:1;min-width:120px}
+  .cost-add,.cost-form{display:grid;gap:6px;margin-top:10px}
+  .cost-line{display:flex;gap:6px}
+  .cost-add input,.cost-add select,.cost-form input,.cost-form select{font:inherit;font-size:14px;border:1px solid #d9deea;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);min-width:0}
+  .cost-line input[type="text"]{flex:1}
+  .cost-line select{flex:none}
+  .cost-btn{font:inherit;font-size:14px;font-weight:700;border:0;background:var(--cost);color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+  .cost-btn:active{opacity:.85}
+  .cost-restore{font:inherit;font-size:12px;border:1px solid #d9dcee;background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer;margin-top:8px}
+  .cost-line-total{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px;padding:8px 10px;background:#f7f9fd;border-radius:10px;font-size:14px;font-weight:600}
+  .cost-line-total strong{font-size:16px;font-variant-numeric:tabular-nums}
+  .cost-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 4px}
+  .cost-cat{background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:9px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:13px;font-weight:600}
+  .cost-cat strong{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .cost-calc{font-size:12.5px;color:var(--muted);padding:2px 2px 0}
+  .cost-foot{margin:14px 0 0;background:var(--costs);border-radius:14px;padding:10px 12px;font-size:13px}
+  .cost-foot p{margin:0;padding:2px 0 2px 12px;position:relative}
+  .cost-foot p::before{content:"·";position:absolute;left:2px;font-weight:700}
+
   /* Extra cards */
   .cards{display:grid;gap:14px;margin-top:20px}
   .card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 1px 4px rgba(20,30,60,.06)}
@@ -203,6 +259,7 @@
     <button role="tab" data-t="d3" aria-selected="false">DAY 3</button>
     <button role="tab" data-t="cv" aria-selected="false">편의점<small>추천</small></button>
     <button role="tab" data-t="pk" aria-selected="false">준비물<small>체크</small></button>
+    <button role="tab" data-t="cost" aria-selected="false">여행경비<small>가계부</small></button>
   </div>
 </nav>
 
@@ -264,7 +321,7 @@
       <li data-s="11:00" data-e="12:15"><span class="time">11:00 – 12:15</span><span class="what"><strong>루프클리닉</strong> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E4%B8%89%E5%AE%AE%E7%94%BA1-7-18+M.H.BLDG+LOOP+CLINIC">지도</a><small>M.H.BLDG 6~7층 · 11:00 예약 확정</small><button type="button" class="baby">🍼 참고 · 근처 고베 마루이 3층 · 유니클로 4층 <b>▾</b></button><span class="baby-info" hidden><span class="bi-li">고베 마루이(OIOI) 3층: 수유실·기저귀 교환대 (클리닉 바로 근처)</span><span class="bi-li">유니클로 고베 산노미야점 4층: 수유실·기저귀 교환대</span><span class="bi-li">금자안경이 있는 민트고베 5층에도 있음 (여자 화장실 안)</span><span class="bi-li">출처: 수유실 검색 서비스(NAVITIME)</span></span></span><span class="ic">🏥</span></li>
       <li data-s="12:15" data-e="13:00"><span class="time">12:15 – 13:00</span><span class="what"><strong>라멘 타로</strong> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E3%81%9F%E3%82%8D%E3%81%86+%E4%B8%89%E5%AE%AE%E6%9C%AC%E5%BA%97+%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA">지도</a><small>산노미야 본점 (토마토라멘)</small></span><span class="ic">🍅</span></li>
       <li class="move" data-s="13:00" data-e="13:15"><span class="time">13:00 – 13:15</span><span class="what"><strong>금자안경 이동</strong> <small>도보 약 7분</small></span><span class="ic">🚶</span></li>
-      <li data-s="13:15" data-e="14:15"><span class="time">13:15 – 14:15</span><span class="what"><strong>금자안경</strong> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%B2%E4%BA%95%E9%80%9A7-1-1+%E9%87%91%E5%AD%90%E7%9C%BC%E9%8F%A1%E5%BA%97+%E3%83%9F%E3%83%B3%E3%83%88%E7%A5%9E%E6%88%B8%E5%BA%97">지도</a><small>민트고베 4층</small><button type="button" class="baby">🍼 참고 · 같은 건물 민트고베 5층 <b>▾</b></button><span class="baby-info" hidden><span class="bi-li">민트고베 5층 여자 화장실 안에 수유실 → 아빠 혼자서는 이용 어려움</span><span class="bi-li">다목적 화장실: B1층, 4층, 6~9층</span><span class="bi-li">출처: 시설 공식 안내를 정리한 육아 가이드(2026년)</span></span></span><span class="ic">👓</span></li>
+      <li data-s="13:15" data-e="14:15"><span class="time">13:15 – 14:15</span><span class="what"><strong>금자안경</strong> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%B2%E4%BA%95%E9%80%9A7-1-1+%E9%87%91%E5%AD%90%E7%9C%BC%E9%8F%A1%E5%BA%97+%E3%83%9F%E3%83%B3%E3%83%88%E7%A5%9E%E6%88%B8%E5%BA%97">지도</a><small>민트고베 4층</small><small>KA-52 모델 (면세 약 36만 7천 원 · ¥44,000, 인기 모델이라 품절 시 KA-50/KA-53 비교, 여권 지참)</small><button type="button" class="baby">🍼 참고 · 같은 건물 민트고베 5층 <b>▾</b></button><span class="baby-info" hidden><span class="bi-li">민트고베 5층 여자 화장실 안에 수유실 → 아빠 혼자서는 이용 어려움</span><span class="bi-li">다목적 화장실: B1층, 4층, 6~9층</span><span class="bi-li">출처: 시설 공식 안내를 정리한 육아 가이드(2026년)</span></span></span><span class="ic">👓</span></li>
       <li class="move" data-s="14:15" data-e="14:35"><span class="time">14:15 – 14:35</span><span class="what"><strong>DANTON 이동</strong> <small>도보 약 12분</small></span><span class="ic">🚶</span></li>
       <li data-s="14:35" data-e="15:25"><span class="time">14:35 – 15:25</span><span class="what"><strong>DANTON</strong> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%B5%AA%E8%8A%B1%E7%94%BA59+DANTON+KOBE">지도</a><small>구거류지 단독 매장</small><button type="button" class="baby">🍼 참고 · 근처 다이마루 고베점 5층 <b>▾</b></button><span class="baby-info" hidden><span class="bi-li">✅ 공식 사이트로 재확인: 5층 '베이비 스테이션'</span><span class="bi-li">기저귀 교환대, 기저귀 자판기, 이유식 부스, 분유용 온수, 유모차째 들어가는 수유실</span><span class="bi-li">수유실 외에는 아빠도 이용 가능</span><span class="bi-li">5층 서쪽(도레미파 계단)에 키즈 공간도 있음</span><span class="bi-li">DANTON(구거류지)에서 바로 근처</span><span class="bi-li">출처: 다이마루 고베점 공식 사이트</span></span></span><span class="ic">🧥</span></li>
       <li data-s="15:25" data-e="15:40"><span class="time">15:25 – 15:40</span><span class="what"><strong>블루보틀 고베점</strong> <a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E3%83%96%E3%83%AB%E3%83%BC%E3%83%9C%E3%83%88%E3%83%AB%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC+%E7%A5%9E%E6%88%B8%E3%82%AB%E3%83%95%E3%82%A7+%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%89%8D%E7%94%BA1">지도</a><small>마에마치 1 · 테이크아웃 10~15분</small><button type="button" class="baby">🍼 참고 · 블루보틀 · 모토마치 (다이마루 5층) <b>▾</b></button><span class="baby-info" hidden><span class="bi-li">19:00 전: 다이마루 고베점 5층 '베이비 스테이션' — 이유식 부스, 분유용 온수, 기저귀 자판기·교환대, 유모차째 들어가는 수유실</span><span class="bi-li">다이마루는 전 층에 기저귀 교환대가 있음 · 블루보틀·DANTON·몽벨에서 도보권</span><span class="bi-li">19:00 이후: 다이마루 마감 → 모토마치역 다목적 화장실, 또는 JR 1정거장 고베역·호텔 복귀 후 이용</span><span class="bi-li">수유실 외 공간은 아빠도 이용 가능</span><span class="bi-li">출처: 다이마루 고베점 공식 사이트</span></span></span><span class="ic">☕</span></li>
@@ -480,6 +537,91 @@
     </div>
   </section>
 
+  <!-- 여행경비 가계부 -->
+  <section class="cost-sec" id="cost" hidden>
+    <div class="day-head">
+      <span class="badge">여행경비</span>
+      <div>
+        <h2>고베 여행경비 가계부</h2>
+        <p>원화(₩) 기준 · 100엔 = 835원 · 이 브라우저에 저장돼요</p>
+      </div>
+    </div>
+    <div class="cost-body">
+      <div class="cost-sum">
+        <span class="cost-lbl">💳 트래블월렛 남은 예상 잔액</span>
+        <div class="cost-bigrow">
+          <span class="cost-big" id="cost-bal-krw">2,057,000원</span>
+          <span class="cost-yp" id="cost-bal-jpy">¥246,408</span>
+        </div>
+        <small>충전 2,057,000원 (¥246,408)에서 현지 추가 지출만 차감 · 기준 환율 100엔 = 835원</small>
+        <div class="cost-tiles">
+          <div class="cost-tile"><span>출발 전 기결제</span><strong id="cost-sum-pre">1,114,925원</strong></div>
+          <div class="cost-tile"><span>현지 추가 지출</span><strong id="cost-sum-local">0원</strong></div>
+          <div class="cost-tile cost-total"><span>총 지출</span><strong id="cost-sum-total">1,114,925원</strong></div>
+        </div>
+      </div>
+
+      <div class="cost-group">
+        <h3>🧾 출발 전 기결제 <span class="cost-c" id="cost-pre-count">5건</span></h3>
+        <p class="cost-sub">항공·숙박·면세점 등 미리 결제한 내역 · 추가·삭제할 수 있어요</p>
+        <ul class="cost-list" id="cost-pre-list"></ul>
+        <div class="cost-pending">
+          <span class="cost-tag wait">대기</span>
+          <span class="cost-nm"><b>일본 eSIM (말톡)</b><small>결제 금액 확인 중 · 합계 0원 처리 · 확정되면 아래에서 추가</small></span>
+          <span class="cost-amt">0원</span>
+        </div>
+        <form class="cost-add" id="cost-pre-form" autocomplete="off">
+          <input type="text" id="cost-pre-name" placeholder="기결제 항목 (예: 면세점 추가 구매)" aria-label="기결제 항목명" required>
+          <div class="cost-line">
+            <input type="text" inputmode="numeric" id="cost-pre-amt" placeholder="금액 (원)" aria-label="기결제 금액(원)" required>
+            <button type="submit" class="cost-btn">기결제 추가</button>
+          </div>
+        </form>
+        <button type="button" class="cost-restore" id="cost-pre-restore">기본 5건으로 되돌리기</button>
+        <div class="cost-line-total"><span>출발 전 기결제 소계</span><strong id="cost-pre-sub">1,114,925원</strong></div>
+      </div>
+
+      <div class="cost-group">
+        <h3>🧮 현지 가계부 <span class="cost-c" id="cost-local-count">0건</span></h3>
+        <p class="cost-sub">현지에서 쓴 돈을 기록하면 트래블월렛 잔액에서 차감돼요</p>
+        <form class="cost-form" id="cost-local-form" autocomplete="off">
+          <div class="cost-line">
+            <select id="cost-cat" aria-label="구분">
+              <option value="식사·카페">🍽️ 식사·카페</option>
+              <option value="쇼핑">🛍️ 쇼핑</option>
+              <option value="교통">🚃 교통</option>
+              <option value="기타">📦 기타</option>
+            </select>
+            <input type="text" id="cost-name" placeholder="내용 (예: 라멘 타로)" aria-label="내용" required>
+          </div>
+          <div class="cost-line">
+            <select id="cost-cur" aria-label="통화">
+              <option value="krw">₩ 원</option>
+              <option value="jpy">¥ 엔</option>
+            </select>
+            <input type="text" inputmode="numeric" id="cost-amt" placeholder="금액" aria-label="금액" required>
+            <button type="submit" class="cost-btn">추가</button>
+          </div>
+          <div class="cost-calc" id="cost-calc">100엔 = 835원 · ¥ 엔을 입력하면 원화로 자동 환산돼요</div>
+        </form>
+        <div class="cost-cats" id="cost-cats">
+          <div class="cost-cat"><span>🍽️ 식사·카페</span><strong data-cat="0">0원</strong></div>
+          <div class="cost-cat"><span>🛍️ 쇼핑</span><strong data-cat="1">0원</strong></div>
+          <div class="cost-cat"><span>🚃 교통</span><strong data-cat="2">0원</strong></div>
+          <div class="cost-cat"><span>📦 기타</span><strong data-cat="3">0원</strong></div>
+        </div>
+        <ul class="cost-list" id="cost-local-list"></ul>
+        <div class="cost-line-total"><span>현지 추가 지출 합계</span><strong id="cost-local-sub">0원</strong></div>
+      </div>
+
+      <div class="cost-foot">
+        <p>트래블월렛 잔액은 충전금 2,057,000원(¥246,408)에서 현지 추가 지출만 차감돼요. 출발 전 기결제는 총 지출에만 더해져요.</p>
+        <p>엔화(¥)로 입력하면 100엔 = 835원 기준으로 원화(₩)로 자동 환산돼요.</p>
+        <p>입력한 내역은 이 브라우저에만 저장돼요.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="cards" id="extra">
     <div class="card">
       <h3>☕ 아침식사 계획</h3>
@@ -519,6 +661,7 @@
   var extra = document.getElementById('extra');
   var cvSec = document.getElementById('cv');
   var pkSec = document.getElementById('pk');
+  var costSec = document.getElementById('cost');
 
   function show(t, push){
     tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); });
@@ -526,6 +669,7 @@
     extra.hidden = t !== 'all';
     if (cvSec) cvSec.hidden = t !== 'cv';
     if (pkSec) pkSec.hidden = t !== 'pk';
+    if (costSec) costSec.hidden = t !== 'cost';
     if (push) { try { history.replaceState(null, '', t === 'all' ? location.pathname : '#' + t); } catch(e){} window.scrollTo({top:0, behavior:'smooth'}); }
   }
   tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t, true); }); });
@@ -554,7 +698,7 @@
   var n = markNow();
   var hash = location.hash.replace('#','');
   var todayTab = { '2026-12-22':'d1', '2026-12-23':'d2', '2026-12-24':'d3' }[n.date];
-  show(['all','d1','d2','d3','cv','pk'].indexOf(hash) >= 0 ? hash : (todayTab || 'all'), false);
+  show(['all','d1','d2','d3','cv','pk','cost'].indexOf(hash) >= 0 ? hash : (todayTab || 'all'), false);
   setInterval(markNow, 60000);
 
   // 지도 버튼: 일정 바로 아래에 지도 펼치기/접기
@@ -660,6 +804,218 @@
       update();
     });
     update();
+  })();
+
+  // 여행경비 가계부: 기결제·현지 지출 저장 + 실시간 계산
+  (function(){
+    var sec = document.getElementById('cost');
+    if (!sec) return;
+    var RATE = 8.35;                 // 100엔 = 835원
+    var CHARGE_KRW = 2057000;        // 트래블월렛 충전금 (원)
+    var CHARGE_JPY = 246408;         // 트래블월렛 충전금 (엔)
+    var PRE_KEY = 'kobe1222-cost-prepay';
+    var LOC_KEY = 'kobe1222-cost-local';
+    var CATS = ['식사·카페', '쇼핑', '교통', '기타'];
+    var DEFAULT_PRE = [
+      { id: 'p1', name: '대한항공', note: '항공권', amount: 422400 },
+      { id: 'p2', name: '고베 메리어트 호텔', note: '숙박 2박', amount: 421650 },
+      { id: 'p3', name: '롯데면세점', note: '', amount: 216235 },
+      { id: 'p4', name: '호빵맨 박물관', note: '', amount: 33427 },
+      { id: 'p5', name: '마이뱅크 여행자보험', note: '', amount: 21213 }
+    ];
+
+    function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
+    function yen(n){ var v = Math.round(n); return (v < 0 ? '-¥' : '¥') + Math.abs(v).toLocaleString('ko-KR'); }
+    function digits(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, ''); }
+    function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+    function loadArr(key){
+      try {
+        var raw = localStorage.getItem(key);
+        if (raw === null) return null;
+        var v = JSON.parse(raw);
+        return Array.isArray(v) ? v : [];
+      } catch(e){ return null; }
+    }
+    function save(key, v){ try { localStorage.setItem(key, JSON.stringify(v)); } catch(e){} }
+    function defaults(){ return DEFAULT_PRE.map(function(x){ return { id:x.id, name:x.name, note:x.note, amount:x.amount }; }); }
+
+    var prepay = loadArr(PRE_KEY);
+    if (prepay === null) prepay = defaults();
+    prepay = prepay.filter(function(x){ return x && typeof x.name === 'string'; }).map(function(x){
+      return { id: x.id || uid(), name: String(x.name), note: String(x.note || ''), amount: Math.max(0, Number(x.amount) || 0) };
+    });
+    var local = loadArr(LOC_KEY) || [];
+    local = local.filter(function(x){ return x && typeof x.name === 'string'; }).map(function(x){
+      var cur = x.cur === 'jpy' ? 'jpy' : 'krw';
+      var krw = Math.max(0, Number(x.krw) || 0);
+      var jpy = Math.max(0, Number(x.jpy) || 0);
+      if (!jpy && krw) jpy = Math.round(krw / RATE);
+      if (!krw && jpy) krw = Math.round(jpy * RATE);
+      return { id: x.id || uid(), cat: CATS.indexOf(x.cat) >= 0 ? x.cat : '기타', name: String(x.name), krw: krw, jpy: jpy, cur: cur };
+    });
+
+    var preList = document.getElementById('cost-pre-list');
+    var preCount = document.getElementById('cost-pre-count');
+    var preSub = document.getElementById('cost-pre-sub');
+    var preForm = document.getElementById('cost-pre-form');
+    var preName = document.getElementById('cost-pre-name');
+    var preAmt = document.getElementById('cost-pre-amt');
+    var preRestore = document.getElementById('cost-pre-restore');
+    var locForm = document.getElementById('cost-local-form');
+    var locCat = document.getElementById('cost-cat');
+    var locName = document.getElementById('cost-name');
+    var locCur = document.getElementById('cost-cur');
+    var locAmt = document.getElementById('cost-amt');
+    var locCalc = document.getElementById('cost-calc');
+    var locList = document.getElementById('cost-local-list');
+    var locCount = document.getElementById('cost-local-count');
+    var locSub = document.getElementById('cost-local-sub');
+    var balKrw = document.getElementById('cost-bal-krw');
+    var balJpy = document.getElementById('cost-bal-jpy');
+    var sumPre = document.getElementById('cost-sum-pre');
+    var sumLocal = document.getElementById('cost-sum-local');
+    var sumTotal = document.getElementById('cost-sum-total');
+    var catEls = sec.querySelectorAll('#cost-cats strong[data-cat]');
+
+    function renderPre(){
+      preList.textContent = '';
+      if (!prepay.length) {
+        var emp = document.createElement('li');
+        emp.className = 'cost-empty';
+        emp.textContent = '기결제 내역이 없어요. 아래에서 추가하거나 기본 5건을 되돌릴 수 있어요.';
+        preList.appendChild(emp);
+      }
+      prepay.forEach(function(item){
+        var li = document.createElement('li');
+        var nm = document.createElement('span'); nm.className = 'cost-nm';
+        var b = document.createElement('b'); b.textContent = item.name; nm.appendChild(b);
+        if (item.note) { var s = document.createElement('small'); s.textContent = item.note; nm.appendChild(s); }
+        li.appendChild(nm);
+        var amt = document.createElement('span'); amt.className = 'cost-amt'; amt.textContent = won(item.amount);
+        li.appendChild(amt);
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'cost-del'; del.textContent = '삭제';
+        del.setAttribute('aria-label', item.name + ' 삭제');
+        del.addEventListener('click', function(){
+          prepay = prepay.filter(function(x){ return x.id !== item.id; });
+          save(PRE_KEY, prepay);
+          renderAll();
+        });
+        li.appendChild(del);
+        preList.appendChild(li);
+      });
+      if (preCount) preCount.textContent = prepay.length + '건';
+    }
+
+    function renderLocal(){
+      locList.textContent = '';
+      if (!local.length) {
+        var emp = document.createElement('li');
+        emp.className = 'cost-empty';
+        emp.textContent = '아직 기록한 현지 지출이 없어요. 위에서 첫 지출을 추가해 보세요.';
+        locList.appendChild(emp);
+      }
+      local.slice().reverse().forEach(function(item){
+        var li = document.createElement('li');
+        var tag = document.createElement('span'); tag.className = 'cost-tag'; tag.textContent = item.cat;
+        li.appendChild(tag);
+        var nm = document.createElement('span'); nm.className = 'cost-nm';
+        var b = document.createElement('b'); b.textContent = item.name; nm.appendChild(b);
+        if (item.cur === 'jpy') { var s = document.createElement('small'); s.textContent = yen(item.jpy) + ' 입력 · 100엔 = 835원 환산'; nm.appendChild(s); }
+        li.appendChild(nm);
+        var amt = document.createElement('span'); amt.className = 'cost-amt'; amt.textContent = won(item.krw);
+        li.appendChild(amt);
+        var del = document.createElement('button');
+        del.type = 'button'; del.className = 'cost-del'; del.textContent = '삭제';
+        del.setAttribute('aria-label', item.name + ' 삭제');
+        del.addEventListener('click', function(){
+          local = local.filter(function(x){ return x.id !== item.id; });
+          save(LOC_KEY, local);
+          renderAll();
+        });
+        li.appendChild(del);
+        locList.appendChild(li);
+      });
+      if (locCount) locCount.textContent = local.length + '건';
+    }
+
+    function renderTotals(){
+      var preSum = prepay.reduce(function(a, x){ return a + x.amount; }, 0);
+      var locKrw = local.reduce(function(a, x){ return a + x.krw; }, 0);
+      var locJpy = local.reduce(function(a, x){ return a + x.jpy; }, 0);
+      if (preSub) preSub.textContent = won(preSum);
+      if (sumPre) sumPre.textContent = won(preSum);
+      if (sumLocal) sumLocal.textContent = won(locKrw);
+      if (sumTotal) sumTotal.textContent = won(preSum + locKrw);
+      if (locSub) locSub.textContent = won(locKrw);
+      if (balKrw) balKrw.textContent = won(CHARGE_KRW - locKrw);
+      if (balJpy) balJpy.textContent = yen(CHARGE_JPY - locJpy);
+      var sums = CATS.map(function(){ return 0; });
+      local.forEach(function(x){ var i = CATS.indexOf(x.cat); if (i < 0) i = 3; sums[i] += x.krw; });
+      catEls.forEach(function(el){
+        var i = Number(el.getAttribute('data-cat'));
+        el.textContent = won(sums[i] || 0);
+      });
+    }
+
+    function renderAll(){ renderPre(); renderLocal(); renderTotals(); }
+
+    function updateCalc(){
+      if (!locCalc) return;
+      var n = Number(digits(locAmt.value));
+      if (!n) {
+        locCalc.textContent = '100엔 = 835원 · ¥ 엔을 입력하면 원화로 자동 환산돼요';
+        return;
+      }
+      if (locCur.value === 'jpy') {
+        locCalc.textContent = yen(n) + ' → ' + won(Math.round(n * RATE)) + ' (100엔 = 835원 기준 자동 환산)';
+      } else {
+        locCalc.textContent = won(n) + ' → ' + yen(Math.round(n / RATE)) + ' (100엔 = 835원 기준)';
+      }
+    }
+
+    if (locAmt) locAmt.addEventListener('input', updateCalc);
+    if (locCur) locCur.addEventListener('change', updateCalc);
+
+    if (preForm) preForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name = preName.value.trim();
+      var amount = Number(digits(preAmt.value));
+      if (!name) { preName.focus(); return; }
+      if (!amount) { preAmt.focus(); return; }
+      prepay.push({ id: uid(), name: name, note: '', amount: amount });
+      save(PRE_KEY, prepay);
+      preForm.reset();
+      renderAll();
+    });
+
+    if (preRestore) preRestore.addEventListener('click', function(){
+      if (!window.confirm('출발 전 기결제를 기본 5건으로 되돌릴까요? (추가한 항목은 지워져요)')) return;
+      prepay = defaults();
+      save(PRE_KEY, prepay);
+      renderAll();
+    });
+
+    if (locForm) locForm.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name = locName.value.trim();
+      var raw = Number(digits(locAmt.value));
+      if (!name) { locName.focus(); return; }
+      if (!raw) { locAmt.focus(); return; }
+      var cur = locCur.value === 'jpy' ? 'jpy' : 'krw';
+      var krw = cur === 'jpy' ? Math.round(raw * RATE) : raw;
+      var jpy = cur === 'jpy' ? raw : Math.round(raw / RATE);
+      var cat = CATS.indexOf(locCat.value) >= 0 ? locCat.value : '기타';
+      local.push({ id: uid(), cat: cat, name: name, krw: krw, jpy: jpy, cur: cur });
+      save(LOC_KEY, local);
+      locName.value = '';
+      locAmt.value = '';
+      updateCalc();
+      renderAll();
+    });
+
+    renderAll();
+    updateCalc();
   })();
 })();
 </script>
