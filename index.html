@@ -17,6 +17,7 @@
     --d2:#ec4899; --d2s:#fdeef6;
     --d3:#22a06b; --d3s:#e7f7ef;
     --cv:#ea580c; --cvs:#fff2e8;
+    --pk:#7c3aed; --pks:#f3efff;
     --accent:#2b5aa8;
   }
   *{box-sizing:border-box}
@@ -45,8 +46,9 @@
   .tabs button[data-t="d2"][aria-selected="true"]{background:var(--d2)}
   .tabs button[data-t="d3"][aria-selected="true"]{background:var(--d3)}
   .tabs button[data-t="cv"][aria-selected="true"]{background:var(--cv)}
+  .tabs button[data-t="pk"][aria-selected="true"]{background:var(--pk)}
   .tabs button[aria-selected="true"] small{color:rgba(255,255,255,.85)}
-  @media (max-width:520px){.tabs button{min-width:0;flex:1 1 0;padding:8px 7px;font-size:13px}.tabs button small{font-size:10px}}
+  @media (max-width:520px){.tabs .row{gap:4px;padding:10px 10px}.tabs button{min-width:0;flex:1 1 0;padding:8px 4px;font-size:12px}.tabs button small{font-size:9.5px}}
 
   /* Day sections */
   section.day{margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,60,.06)}
@@ -140,6 +142,29 @@
   .cv-foot p{margin:0;padding:2px 0 2px 12px;position:relative}
   .cv-foot p::before{content:"·";position:absolute;left:2px;font-weight:700}
 
+  /* 준비물 체크리스트 */
+  section.pk-sec{margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 4px rgba(20,30,60,.06)}
+  .pk-sec .day-head{background:var(--pks)}
+  .pk-sec .badge{background:var(--pk)}
+  .pk-body{padding:2px 18px 6px}
+  .pk-hotel{margin:14px 0 4px;background:var(--pks);border:1px dashed #cbb6f7;border-radius:14px;padding:12px 14px;font-size:14px}
+  .pk-hotel h3{margin:0 0 4px;font-size:15px}
+  .pk-hotel p{margin:0;font-weight:600}
+  .pk-hotel small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+  .pk-bar{display:flex;align-items:center;gap:10px;padding:14px 0 4px}
+  .pk-bar .pk-num{font-size:13px;font-weight:700;color:var(--pk);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .pk-bar .pk-track{flex:1;height:8px;border-radius:999px;background:#eceef5;overflow:hidden}
+  .pk-bar .pk-fill{height:100%;width:0;background:var(--pk);border-radius:999px;transition:width .2s}
+  .pk-reset{font:inherit;font-size:12px;border:1px solid #d9dcee;background:#fff;color:var(--muted);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap}
+  .pk-group{padding:12px 0 2px;border-top:1px dashed var(--line);margin-top:12px}
+  .pk-group h3{margin:0 0 2px;font-size:16px;display:flex;align-items:baseline;gap:6px}
+  .pk-group h3 .pk-c{font-size:12px;font-weight:600;color:var(--muted)}
+  ul.pk-list{list-style:none;margin:0;padding:0}
+  ul.pk-list label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;font-size:15px;line-height:1.45;cursor:pointer;border-bottom:1px dotted var(--line)}
+  ul.pk-list li:last-child label{border-bottom:0}
+  ul.pk-list input{width:20px;height:20px;margin-top:1px;accent-color:var(--pk);flex:none;cursor:pointer}
+  ul.pk-list input:checked + span{text-decoration:line-through;color:var(--muted)}
+
   /* Extra cards */
   .cards{display:grid;gap:14px;margin-top:20px}
   .card{background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 1px 4px rgba(20,30,60,.06)}
@@ -177,6 +202,7 @@
     <button role="tab" data-t="d2" aria-selected="false">DAY 2</button>
     <button role="tab" data-t="d3" aria-selected="false">DAY 3</button>
     <button role="tab" data-t="cv" aria-selected="false">편의점<small>추천</small></button>
+    <button role="tab" data-t="pk" aria-selected="false">준비물<small>체크</small></button>
   </div>
 </nav>
 
@@ -390,6 +416,70 @@
     </div>
   </section>
 
+  <!-- 준비물 체크리스트 -->
+  <section class="pk-sec" id="pk" hidden>
+    <div class="day-head">
+      <span class="badge">준비물</span>
+      <div>
+        <h2>가족 여행 준비물 체크리스트</h2>
+        <p>항목을 눌러 챙긴 것 표시 · 이 브라우저에 저장돼요</p>
+      </div>
+    </div>
+    <div class="pk-body">
+      <div class="pk-hotel">
+        <h3>🏨 숙소 비치 요청 완료 안내</h3>
+        <p>아기침대 1대 · 침대가드 2대 · 기저귀 휴지통 · 가습기</p>
+        <small>고베 메리어트 사전 요청 완료라 챙길 필요 없음</small>
+      </div>
+      <div class="pk-bar">
+        <span class="pk-num" id="pk-num">0 / 21</span>
+        <div class="pk-track"><div class="pk-fill" id="pk-fill"></div></div>
+        <button type="button" class="pk-reset" id="pk-reset">초기화</button>
+      </div>
+      <div class="pk-group">
+        <h3>📄 1. 서류 · 예약 · 결제 <span class="pk-c">6개</span></h3>
+        <ul class="pk-list">
+          <li><label><input type="checkbox" data-k="pk1"><span>여권 3명 (성인 2 · 아기 1)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk2"><span>루프클리닉용 6개월 이내 혈액검사 결과지</span></label></li>
+          <li><label><input type="checkbox" data-k="pk3"><span>비짓재팬웹 QR (육류 포함 이유식 신고)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk4"><span>예약 내역 (항공 · 호텔 · 호빵맨 · 루프클리닉)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk5"><span>엔화 · 트래블월렛/트래블로그 카드</span></label></li>
+          <li><label><input type="checkbox" data-k="pk6"><span>인천 T2 롯데면세점 교환권 (에르고베이비 알타 힙시트)</span></label></li>
+        </ul>
+      </div>
+      <div class="pk-group">
+        <h3>🍼 2. 아기 · 유모차 · 이유식 <span class="pk-c">6개</span></h3>
+        <ul class="pk-list">
+          <li><label><input type="checkbox" data-k="pk7"><span>휴대용 유모차 + 유모차 방수커버</span></label></li>
+          <li><label><input type="checkbox" data-k="pk8"><span>아기띠 (T2 인도장에서 힙시트 수령 후 병행)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk9"><span>기저귀(여유분) · 물티슈 · 비닐봉투</span></label></li>
+          <li><label><input type="checkbox" data-k="pk10"><span>분유(휴대용/액상) · 젖병 · 세척솔/세제</span></label></li>
+          <li><label><input type="checkbox" data-k="pk11"><span>이유식 (라벨 부착 + tfood.go.kr 12개월 증빙 캡처) · 스푼 · 턱받이 · 아기 과자 · 빨대컵</span></label></li>
+          <li><label><input type="checkbox" data-k="pk12"><span>아기 상비약 (해열제 · 체온계 · 코뻥 · 비판텐 · 밴드)</span></label></li>
+        </ul>
+      </div>
+      <div class="pk-group">
+        <h3>👕 3. 의류 · 신발 · 생활 <span class="pk-c">5개</span></h3>
+        <ul class="pk-list">
+          <li><label><input type="checkbox" data-k="pk13"><span>어른 옷 (경량패딩/코트 · 니트 · 히트텍)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk14"><span>아기 외투(패딩/점퍼) · 내복 · 모자 · 양말 여분</span></label></li>
+          <li><label><input type="checkbox" data-k="pk15"><span>접이식 우산 (이슬비 예보)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk16"><span>세면도구 · 스킨케어 · 화장품</span></label></li>
+          <li><label><input type="checkbox" data-k="pk17"><span>개인 상비약 · 휴대용 티슈</span></label></li>
+        </ul>
+      </div>
+      <div class="pk-group">
+        <h3>🔌 4. 전자기기 · 기타 <span class="pk-c">4개</span></h3>
+        <ul class="pk-list">
+          <li><label><input type="checkbox" data-k="pk18"><span>휴대폰 · 일본 eSIM 사전 설치 (현지 개통 전 OFF)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk19"><span>보조배터리 (반드시 기내 수하물)</span></label></li>
+          <li><label><input type="checkbox" data-k="pk20"><span>충전기 · 110V 어댑터(돼지코 2~3개) · 멀티탭</span></label></li>
+          <li><label><input type="checkbox" data-k="pk21"><span>아이코스 기기(반드시 기내 수하물) · 히트스틱(1인 10갑 이하)</span></label></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <div class="cards" id="extra">
     <div class="card">
       <h3>☕ 아침식사 계획</h3>
@@ -428,12 +518,14 @@
   var days = document.querySelectorAll('section.day');
   var extra = document.getElementById('extra');
   var cvSec = document.getElementById('cv');
+  var pkSec = document.getElementById('pk');
 
   function show(t, push){
     tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.t === t ? 'true' : 'false'); });
     days.forEach(function(s){ s.hidden = !(t === 'all' || s.id === t); });
     extra.hidden = t !== 'all';
     if (cvSec) cvSec.hidden = t !== 'cv';
+    if (pkSec) pkSec.hidden = t !== 'pk';
     if (push) { try { history.replaceState(null, '', t === 'all' ? location.pathname : '#' + t); } catch(e){} window.scrollTo({top:0, behavior:'smooth'}); }
   }
   tabs.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.t, true); }); });
@@ -462,7 +554,7 @@
   var n = markNow();
   var hash = location.hash.replace('#','');
   var todayTab = { '2026-12-22':'d1', '2026-12-23':'d2', '2026-12-24':'d3' }[n.date];
-  show(['all','d1','d2','d3','cv'].indexOf(hash) >= 0 ? hash : (todayTab || 'all'), false);
+  show(['all','d1','d2','d3','cv','pk'].indexOf(hash) >= 0 ? hash : (todayTab || 'all'), false);
   setInterval(markNow, 60000);
 
   // 지도 버튼: 일정 바로 아래에 지도 펼치기/접기
@@ -537,6 +629,38 @@
     try { cb.checked = localStorage.getItem(key) === '1'; } catch(e){}
     cb.addEventListener('change', function(){ try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch(e){} });
   });
+
+  // 준비물 체크리스트: 상태 저장 + 진행률 + 초기화
+  (function(){
+    var boxes = document.querySelectorAll('#pk input[type="checkbox"]');
+    if (!boxes.length) return;
+    var fill = document.getElementById('pk-fill');
+    var num = document.getElementById('pk-num');
+    var reset = document.getElementById('pk-reset');
+    function update(){
+      var done = 0;
+      boxes.forEach(function(cb){ if (cb.checked) done++; });
+      if (num) num.textContent = done + ' / ' + boxes.length;
+      if (fill) fill.style.width = (done / boxes.length * 100) + '%';
+    }
+    boxes.forEach(function(cb){
+      var key = 'kobe1222-' + cb.dataset.k;
+      try { cb.checked = localStorage.getItem(key) === '1'; } catch(e){}
+      cb.addEventListener('change', function(){
+        try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch(e){}
+        update();
+      });
+    });
+    if (reset) reset.addEventListener('click', function(){
+      if (!window.confirm('체크 표시를 모두 지울까요?')) return;
+      boxes.forEach(function(cb){
+        cb.checked = false;
+        try { localStorage.removeItem('kobe1222-' + cb.dataset.k); } catch(e){}
+      });
+      update();
+    });
+    update();
+  })();
 })();
 </script>
 </body>
