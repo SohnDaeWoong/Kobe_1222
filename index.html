@@ -555,14 +555,14 @@
         </div>
         <small>충전 2,057,000원 (¥246,408)에서 현지 추가 지출만 차감 · 기준 환율 100엔 = 835원</small>
         <div class="cost-tiles">
-          <div class="cost-tile"><span>출발 전 기결제</span><strong id="cost-sum-pre">1,130,445원</strong></div>
+          <div class="cost-tile"><span>출발 전 기결제</span><strong id="cost-sum-pre">1,213,805원</strong></div>
           <div class="cost-tile"><span>현지 추가 지출</span><strong id="cost-sum-local">0원</strong></div>
-          <div class="cost-tile cost-total"><span>총 지출</span><strong id="cost-sum-total">1,130,445원</strong></div>
+          <div class="cost-tile cost-total"><span>총 지출</span><strong id="cost-sum-total">1,213,805원</strong></div>
         </div>
       </div>
 
       <div class="cost-group">
-        <h3>🧾 출발 전 기결제 <span class="cost-c" id="cost-pre-count">6건</span></h3>
+        <h3>🧾 출발 전 기결제 <span class="cost-c" id="cost-pre-count">9건</span></h3>
         <p class="cost-sub">항공·숙박·면세점·eSIM 등 미리 결제한 내역 · 추가·삭제할 수 있어요</p>
         <ul class="cost-list" id="cost-pre-list"></ul>
         <form class="cost-add" id="cost-pre-form" autocomplete="off">
@@ -572,8 +572,8 @@
             <button type="submit" class="cost-btn">기결제 추가</button>
           </div>
         </form>
-        <button type="button" class="cost-restore" id="cost-pre-restore">기본 6건으로 되돌리기</button>
-        <div class="cost-line-total"><span>출발 전 기결제 소계</span><strong id="cost-pre-sub">1,130,445원</strong></div>
+        <button type="button" class="cost-restore" id="cost-pre-restore">기본 9건으로 되돌리기</button>
+        <div class="cost-line-total"><span>출발 전 기결제 소계</span><strong id="cost-pre-sub">1,213,805원</strong></div>
       </div>
 
       <div class="cost-group">
@@ -810,7 +810,7 @@
     var CHARGE_JPY = 246408;         // 트래블월렛 충전금 (엔)
     var PRE_KEY = 'kobe1222-cost-prepay';
     var PRE_VER_KEY = 'kobe1222-cost-prepay-v';
-    var PRE_VER = 2;                  // 2 = 기본 6건(eSIM 15,520원 포함)
+    var PRE_VER = 3;                  // 3 = 기본 9건(일회용턱받이·이지전기포트·맘마밀 추가)
     var LOC_KEY = 'kobe1222-cost-local';
     var CATS = ['식사·카페', '쇼핑', '교통', '기타'];
     var DEFAULT_PRE = [
@@ -819,7 +819,10 @@
       { id: 'p3', name: '롯데면세점', note: '', amount: 216235 },
       { id: 'p4', name: '호빵맨 박물관', note: '', amount: 33427 },
       { id: 'p5', name: '마이뱅크 여행자보험', note: '', amount: 21213 },
-      { id: 'p6', name: '일본 eSIM (말톡 · 2인)', note: '결제 완료', amount: 15520 }
+      { id: 'p6', name: '일본 eSIM (말톡 · 2인)', note: '결제 완료', amount: 15520 },
+      { id: 'p7', name: '일회용턱받이', note: '', amount: 15960 },
+      { id: 'p8', name: '이지전기포트', note: '', amount: 49900 },
+      { id: 'p9', name: '맘마밀', note: '', amount: 17500 }
     ];
 
     function won(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
@@ -843,19 +846,27 @@
     prepay = prepay.filter(function(x){ return x && typeof x.name === 'string'; }).map(function(x){
       return { id: x.id || uid(), name: String(x.name), note: String(x.note || ''), amount: Math.max(0, Number(x.amount) || 0) };
     });
-    // 예전(기본 5건) 버전으로 저장된 브라우저에는 eSIM 기결제 항목을 한 번만 채워 넣기
+    // 예전 버전으로 저장된 브라우저에는 그동안 새로 추가된 기본 항목을 한 번만 채워 넣기
+    // (기본 항목이 하나도 남아 있지 않은 완전 사용자 목록에는 끼어들지 않음)
     var prepayVer = 0;
     try { prepayVer = Number(localStorage.getItem(PRE_VER_KEY)) || 0; } catch(e){}
     if (prepayStored && prepayVer < PRE_VER) {
-      var hasEsim = prepay.some(function(x){
-        return x.id === 'p6' || x.name.indexOf('eSIM') >= 0;
-      });
-      var legacyIds = ['p1', 'p2', 'p3', 'p4', 'p5'];
+      var legacyIds = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6'];
       var looksLegacy = prepay.some(function(x){ return legacyIds.indexOf(x.id) >= 0; });
-      if (!hasEsim && looksLegacy) {
-        var p6 = DEFAULT_PRE[DEFAULT_PRE.length - 1];
-        prepay.push({ id: p6.id, name: p6.name, note: p6.note, amount: p6.amount });
-        save(PRE_KEY, prepay);
+      if (looksLegacy) {
+        var changed = false;
+        DEFAULT_PRE.forEach(function(d){
+          // p6(eSIM)은 ver2에서 추가된 항목이라 ver2 이상 저장본에는 다시 넣지 않음
+          if (d.id === 'p6' && prepayVer >= 2) return;
+          var already = prepay.some(function(x){
+            return x.id === d.id || x.name === d.name || (d.id === 'p6' && x.name.indexOf('eSIM') >= 0);
+          });
+          if (!already) {
+            prepay.push({ id: d.id, name: d.name, note: d.note, amount: d.amount });
+            changed = true;
+          }
+        });
+        if (changed) save(PRE_KEY, prepay);
       }
     }
     try { localStorage.setItem(PRE_VER_KEY, String(PRE_VER)); } catch(e){}
@@ -897,7 +908,7 @@
       if (!prepay.length) {
         var emp = document.createElement('li');
         emp.className = 'cost-empty';
-        emp.textContent = '기결제 내역이 없어요. 아래에서 추가하거나 기본 6건을 되돌릴 수 있어요.';
+        emp.textContent = '기결제 내역이 없어요. 아래에서 추가하거나 기본 9건을 되돌릴 수 있어요.';
         preList.appendChild(emp);
       }
       prepay.forEach(function(item){
@@ -1005,7 +1016,7 @@
     });
 
     if (preRestore) preRestore.addEventListener('click', function(){
-      if (!window.confirm('출발 전 기결제를 기본 6건으로 되돌릴까요? (추가한 항목은 지워져요)')) return;
+      if (!window.confirm('출발 전 기결제를 기본 9건으로 되돌릴까요? (추가한 항목은 지워져요)')) return;
       prepay = defaults();
       save(PRE_KEY, prepay);
       try { localStorage.setItem(PRE_VER_KEY, String(PRE_VER)); } catch(e){}
